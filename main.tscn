@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://qy5s5jjjm5yd"]
+
+[ext_resource type="Script" uid="uid://bonlr2goym73r" path="res://player_paddle.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://biato71pygk16" path="res://ball.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://blflvptfw2tha" path="res://enemy_paddle.gd" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(20, 72.5)
+
+[node name="main" type="Node2D"]
+
+[node name="PaddlePlayer" type="CharacterBody2D" parent="."]
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PaddlePlayer"]
+position = Vector2(0, 36.25)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="PaddlePlayer"]
+offset_left = -10.0
+offset_right = 10.0
+offset_bottom = 73.0
+color = Color(0.42754805, 0.47079715, 0.8750814, 1)
+
+[node name="Ball" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="PaddleEnemy" type="CharacterBody2D" parent="."]
+script = ExtResource("3_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PaddleEnemy"]
+position = Vector2(308, 40)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="PaddleEnemy"]
+offset_left = 298.0
+offset_top = 3.0
+offset_right = 318.0
+offset_bottom = 76.0
+color = Color(0.8268912, 0.35267293, 0.08881316, 1)
