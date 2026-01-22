@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
-@export var speed := 600
+@export var base_speed := 400     # Base speed of the ball
+@export var speed_increment := 50 # How much speed increases per point
+@export var max_speed := 1000     # Optional cap so it doesn’t get insane
 
 @onready var showing_six := true
 @onready var label: Label = $NumberLabel
@@ -8,19 +10,27 @@ extends CharacterBody2D
 
 @onready var ball_radius = collision_shape_2d.shape.radius * 2
 
+
 func _ready():
 	reset_ball()
 
 func reset_ball():
-	print(ball_radius)
-	position = get_viewport_rect().size / 2
+	var screen_size = get_viewport_rect().size
+	position = screen_size / 2
+	
+	# Determine direction
 	var xDir = randi_range(0, 1)      # Returns either 0 or 1
 	showing_six = false
 	if xDir == 0:
 		xDir = -1
 		showing_six = true
+
+	# Calculate speed based on score
+	var score = get_parent().get_score()  # Must return total points scored so far
+	var current_speed = min(base_speed + score * speed_increment, max_speed)
+
 	var direction = Vector2(xDir, randf_range(-0.8, 0.8)).normalized()
-	velocity = direction * speed
+	velocity = direction * current_speed
 	update_label()
 
 func _physics_process(delta):

@@ -13,7 +13,12 @@ config_version=5
 config/name="67simulator"
 run/main_scene="uid://qy5s5jjjm5yd"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/image="uid://b5vaockyqnfc4"
 config/icon="res://icon.svg"
+
+[display]
+
+window/stretch/mode="viewport"
 
 [input]
 
@@ -32,3 +37,4 @@ player_down={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

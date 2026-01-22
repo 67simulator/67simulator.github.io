@@ -22,10 +22,11 @@ func score_point(who: String):
 	elif who == "Enemy":
 		enemy_score += 1
 
-	print("Score -> Player: %d | Enemy: %d" % [player_score, enemy_score])
-	
 	update_score_labels()
 
 func update_score_labels():
 	player_label.text = str(player_score)
 	enemy_label.text = str(enemy_score)
+	
+func get_score() -> int:
+	return player_score + enemy_score
