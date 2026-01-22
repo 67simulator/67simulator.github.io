@@ -1,5 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://qy5s5jjjm5yd"]
+[gd_scene load_steps=10 format=3 uid="uid://qy5s5jjjm5yd"]
 
+[ext_resource type="Script" uid="uid://bbulfia36b6uy" path="res://main.gd" id="1_5vw27"]
 [ext_resource type="Script" uid="uid://bonlr2goym73r" path="res://player_paddle.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://biato71pygk16" path="res://ball.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://b7xd2503y00xs" path="res://Untitled.jpg" id="2_lquwl"]
@@ -12,6 +13,7 @@
 size = Vector2(20, 100)
 
 [node name="main" type="Node2D"]
+script = ExtResource("1_5vw27")
 
 [node name="PaddlePlayer" type="CharacterBody2D" parent="."]
 script = ExtResource("1_ig7tw")
