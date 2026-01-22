@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://qy5s5jjjm5yd"]
+[gd_scene load_steps=9 format=3 uid="uid://qy5s5jjjm5yd"]
 
 [ext_resource type="Script" uid="uid://bonlr2goym73r" path="res://player_paddle.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://biato71pygk16" path="res://ball.tscn" id="2_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://b7xd2503y00xs" path="res://Untitled.jpg" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://blflvptfw2tha" path="res://enemy_paddle.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cch862ekgw6qe" path="res://Untitled.png" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://cfabwir16punv" path="res://enemy_score.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://cur131cbm8tw5" path="res://player_score.gd" id="7_272bh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(20, 100)
@@ -37,12 +39,12 @@ position = Vector2(1142, 50)
 texture = ExtResource("5_7mycd")
 
 [node name="PlayerScore" type="Label" parent="."]
-offset_left = 337.0
-offset_top = -2.0
-offset_right = 377.0
-offset_bottom = 43.0
+offset_left = 429.0
+offset_right = 469.0
+offset_bottom = 45.0
 theme_override_font_sizes/font_size = 32
 text = "0"
+script = ExtResource("7_272bh")
 
 [node name="EnemyScore" type="Label" parent="."]
 offset_left = 748.0
@@ -50,3 +52,4 @@ offset_right = 788.0
 offset_bottom = 45.0
 theme_override_font_sizes/font_size = 32
 text = "0"
+script = ExtResource("7_5vw27")

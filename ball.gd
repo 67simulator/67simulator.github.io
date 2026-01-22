@@ -13,18 +13,14 @@ func _ready():
 	update_label()
 
 func _physics_process(delta):
-	position += velocity * delta
-	print("delta ", delta)
-	print("velocity ", velocity)
-	print("position ", position)
-
-	# check collisions
-	var collision = move_and_collide(Vector2.ZERO) # collision detection only
+	var collision = move_and_collide(velocity * delta)
 	if collision:
-		if collision.collider.name.begins_with("Paddle"):
+		velocity = velocity.bounce(collision.get_normal())
+
+		# Toggle number ONLY when hitting a paddle
+		if collision.get_collider().name.begins_with("Paddle"):
 			showing_six = !showing_six
 			update_label()
-		velocity = velocity.bounce(collision.get_normal())
 		
 func update_label():
 	if showing_six:
