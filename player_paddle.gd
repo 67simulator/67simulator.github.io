@@ -2,13 +2,20 @@ extends CharacterBody2D
 
 @export var speed := 400
 
-func _physics_process(_delta):
-	var direction := 0
+@onready var collisionShape: CollisionShape2D = $PaddleStaticBody2D/PaddleCollisionShape2D
 
+func _physics_process(delta):
+	var input_dir := 0
 	if Input.is_action_pressed("player_up"):
-		direction -= 1
+		input_dir -= 1
 	if Input.is_action_pressed("player_down"):
-		direction += 1
+		input_dir += 1
 
-	velocity.y = direction * speed
-	move_and_slide()
+	position.y += input_dir * speed * delta
+
+	# Get screen height
+	var screen_height = get_viewport_rect().size.y
+	var half_height = collisionShape.shape.extents.y
+
+	# Clamp the paddle so it stays fully on-screen
+	position.y = clamp(position.y, 0, screen_height - half_height - half_height)
