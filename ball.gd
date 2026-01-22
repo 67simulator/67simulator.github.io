@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 @export var speed := 600
-var showing_six := true
 
+@onready var showing_six := true
 @onready var label: Label = $NumberLabel
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
@@ -15,11 +15,12 @@ func reset_ball():
 	print(ball_radius)
 	position = get_viewport_rect().size / 2
 	var xDir = randi_range(0, 1)      # Returns either 0 or 1
+	showing_six = false
 	if xDir == 0:
 		xDir = -1
+		showing_six = true
 	var direction = Vector2(xDir, randf_range(-0.8, 0.8)).normalized()
 	velocity = direction * speed
-	showing_six = true
 	update_label()
 
 func _physics_process(delta):

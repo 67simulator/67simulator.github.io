@@ -18,13 +18,15 @@ script = ExtResource("1_5vw27")
 [node name="PaddlePlayer" type="CharacterBody2D" parent="."]
 script = ExtResource("1_ig7tw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PaddlePlayer"]
-position = Vector2(10, 50)
-shape = SubResource("RectangleShape2D_0xm2m")
-
 [node name="Sprite2D" type="Sprite2D" parent="PaddlePlayer"]
 position = Vector2(10, 50)
 texture = ExtResource("2_lquwl")
+
+[node name="PaddleStaticBody2D" type="StaticBody2D" parent="PaddlePlayer"]
+
+[node name="PaddleCollisionShape2D" type="CollisionShape2D" parent="PaddlePlayer/PaddleStaticBody2D"]
+position = Vector2(10, 50)
+shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="Ball" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(449, 109)
@@ -32,13 +34,15 @@ position = Vector2(449, 109)
 [node name="PaddleEnemy" type="CharacterBody2D" parent="."]
 script = ExtResource("3_h2yge")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PaddleEnemy"]
-position = Vector2(1142, 50)
-shape = SubResource("RectangleShape2D_0xm2m")
-
 [node name="Sprite2D" type="Sprite2D" parent="PaddleEnemy"]
 position = Vector2(1142, 50)
 texture = ExtResource("5_7mycd")
+
+[node name="PaddleStaticBody2D" type="StaticBody2D" parent="PaddleEnemy"]
+
+[node name="PaddleCollisionShape2D" type="CollisionShape2D" parent="PaddleEnemy/PaddleStaticBody2D"]
+position = Vector2(1142, 50)
+shape = SubResource("RectangleShape2D_0xm2m")
 
 [node name="PlayerScore" type="Label" parent="."]
 offset_left = 429.0
